@@ -53,4 +53,26 @@ public class SortingTest {
         sortManager.sort(testUsers, comparator);
         assertEquals(controlUsers, testUsers);
     }
+
+    @Test
+    public void testBubbleParity() {
+        List<User> controlUsers = new ArrayList<>(List.copyOf(Users));
+        List<User> testUsers = new ArrayList<>(List.copyOf(Users));
+        sortManager.setStrategy(new BubbleParitySortStrategy());
+
+        controlUsers.sort(comparator);
+        sortManager.sort(testUsers, comparator);
+        assertEquals(controlUsers, testUsers);
+    }
+
+    @Test
+    public void testInsertionParity() {
+        List<User> controlUsers = new ArrayList<>(List.copyOf(Users));
+        List<User> testUsers = new ArrayList<>(List.copyOf(Users));
+        sortManager.setStrategy(new InsertionParitySortStrategy());
+
+        controlUsers.sort(comparator);
+        sortManager.sort(testUsers, comparator);
+        assertEquals(controlUsers, testUsers);
+    }
 }
