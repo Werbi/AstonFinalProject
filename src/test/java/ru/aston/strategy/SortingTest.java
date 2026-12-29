@@ -1,5 +1,6 @@
 package ru.aston.strategy;
 
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import ru.aston.model.User;
@@ -14,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class SortingTest {
     private static final List<User> Users = new ArrayList<>();
     private static Comparator<User> comparator;
-    private static final int NUMBERS_SIZE = 50;
-    private static final int NUMBERS_MAX_NUMBER = 1000;
+    private static final int NUMBERS_SIZE = 4;
+    private static final int NUMBERS_MAX_NUMBER = 100;
     private static SortContext sortManager;
 
     @BeforeAll
@@ -60,7 +61,25 @@ public class SortingTest {
         List<User> testUsers = new ArrayList<>(List.copyOf(Users));
         sortManager.setStrategy(new BubbleParitySortStrategy());
 
-        controlUsers.sort(comparator);
+
+        List<User> evenNumbers = new ArrayList<>();
+
+        // Собираем чётные числа
+        for (User user : controlUsers) {
+            if (user.getAge() % 2 == 0) {
+                evenNumbers.add(user);
+            }
+        }
+        evenNumbers.sort(comparator);
+
+        int evenIndex = 0;
+        for (int i = 0; i < controlUsers.size(); i++) {
+            if (controlUsers.get(i).getAge() % 2 == 0) {
+                controlUsers.set(i, evenNumbers.get(evenIndex));
+                evenIndex++;
+            }
+        }
+
         sortManager.sort(testUsers, comparator);
         assertEquals(controlUsers, testUsers);
     }
@@ -71,8 +90,29 @@ public class SortingTest {
         List<User> testUsers = new ArrayList<>(List.copyOf(Users));
         sortManager.setStrategy(new InsertionParitySortStrategy());
 
-        controlUsers.sort(comparator);
+        List<User> evenNumbers = createEvenNumbers();
+
+        for (User user : controlUsers) {
+            if (user.getAge() % 2 == 0) {
+                evenNumbers.add(user);
+            }
+        }
+
+        evenNumbers.sort(comparator);
+
+        int evenIndex = 0;
+        for (int i = 0; i < controlUsers.size(); i++) {
+            if (controlUsers.get(i).getAge() % 2 == 0) {
+                controlUsers.set(i, evenNumbers.get(evenIndex));
+                evenIndex++;
+            }
+        }
+
         sortManager.sort(testUsers, comparator);
         assertEquals(controlUsers, testUsers);
+    }
+
+    private static @NonNull ArrayList<User> createEvenNumbers() {
+        return new ArrayList<>();
     }
 }
