@@ -61,25 +61,7 @@ public class SortingTest {
         List<User> testUsers = new ArrayList<>(List.copyOf(Users));
         sortManager.setStrategy(new BubbleParitySortStrategy());
 
-
-        List<User> evenNumbers = new ArrayList<>();
-
-        // Собираем чётные числа
-        for (User user : controlUsers) {
-            if (user.getAge() % 2 == 0) {
-                evenNumbers.add(user);
-            }
-        }
-        evenNumbers.sort(comparator);
-
-        int evenIndex = 0;
-        for (int i = 0; i < controlUsers.size(); i++) {
-            if (controlUsers.get(i).getAge() % 2 == 0) {
-                controlUsers.set(i, evenNumbers.get(evenIndex));
-                evenIndex++;
-            }
-        }
-
+        sortEven(controlUsers);
         sortManager.sort(testUsers, comparator);
         assertEquals(controlUsers, testUsers);
     }
@@ -90,9 +72,19 @@ public class SortingTest {
         List<User> testUsers = new ArrayList<>(List.copyOf(Users));
         sortManager.setStrategy(new InsertionParitySortStrategy());
 
+        sortEven(controlUsers);
+        sortManager.sort(testUsers, comparator);
+        assertEquals(controlUsers, testUsers);
+    }
+
+    private static @NonNull ArrayList<User> createEvenNumbers() {
+        return new ArrayList<>();
+    }
+
+    private void sortEven(List<User> list) {
         List<User> evenNumbers = createEvenNumbers();
 
-        for (User user : controlUsers) {
+        for (User user : list) {
             if (user.getAge() % 2 == 0) {
                 evenNumbers.add(user);
             }
@@ -101,18 +93,11 @@ public class SortingTest {
         evenNumbers.sort(comparator);
 
         int evenIndex = 0;
-        for (int i = 0; i < controlUsers.size(); i++) {
-            if (controlUsers.get(i).getAge() % 2 == 0) {
-                controlUsers.set(i, evenNumbers.get(evenIndex));
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).getAge() % 2 == 0) {
+                list.set(i, evenNumbers.get(evenIndex));
                 evenIndex++;
             }
         }
-
-        sortManager.sort(testUsers, comparator);
-        assertEquals(controlUsers, testUsers);
-    }
-
-    private static @NonNull ArrayList<User> createEvenNumbers() {
-        return new ArrayList<>();
     }
 }
