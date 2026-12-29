@@ -6,25 +6,26 @@ import ru.aston.model.User;
 
 /// Контекст паттерна «Стратегия».
 
-public class SortContext {
+public class SortContext  {
+    private SortStrategy strategy;
 
     /// Создаёт контекст с начальной стратегией.
     public SortContext(SortStrategy strategy) {
-        throw new UnsupportedOperationException("Не реализовано");
+        this.strategy = strategy;
     }
 
     ///Заменяет текущую стратегию.
     public void setStrategy(SortStrategy strategy) {
-        throw new UnsupportedOperationException("Не реализовано");
+        this.strategy = strategy;
     }
 
     /// @return текущая стратегия
     public SortStrategy getStrategy() {
-        throw new UnsupportedOperationException("Не реализовано");
+        return strategy;
     }
 
     /// Делегирует сортировку текущей стратегии.
     public void sort(List<User> users, Comparator<User> comparator) {
-        throw new UnsupportedOperationException("Не реализовано");
+        strategy.sort(users, comparator);
     }
 }
