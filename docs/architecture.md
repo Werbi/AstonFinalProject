@@ -2,5 +2,7 @@
 
 ## Реализация источников данных (`ru.aston.datasource`)
 
-- **`RandomUserDataSource`** — реализует интерфейс `UserDataSource` для типа `DataSourceType.RANDOM`. Поддерживает конструктор по умолчанию и конструктор с передачей `java.util.Random` для детерминированного тестирования.
-- **`ManualUserDataSource`** — реализует интерфейс `UserDataSource` для типа `DataSourceType.MANUAL`. Принимает потоки ввода-вывода (`Scanner`, `PrintStream`) через конструктор и делегирует проверку и нормализацию полей классу `UserValidator`.
+- **`UserDataSource`** — единый контракт для всех способов получения коллекции пользователей (`getType()` и `load(int length)`), позволяющий единообразно подключать источники в меню и сервисах приложения.
+- **`RandomUserDataSource`** — реализация для `DataSourceType.RANDOM`. Поддерживает конструктор по умолчанию (`new Random()`) и конструктор с инъекцией `java.util.Random` для воспроизводимых модульных тестов. Сборка объектов выполняется через `User.Builder`.
+- **`ManualUserDataSource`** — реализация для `DataSourceType.MANUAL`. Изолирована от глобальных `System.in` и `System.out` за счёт передачи `Scanner` и `PrintStream` через конструктор, что обеспечивает тестируемость без консольного ввода.
+- **Разделение ответственности при валидации:** проверка границ размера коллекции выполняется на уровне источника данных (`DataLoadException`), а синтаксическая проверка и нормализация отдельных полей (`parseAge`, `normalizeName`, `normalizeEmail`) делегируется классу `UserValidator` (`ValidationException`).

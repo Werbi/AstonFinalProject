@@ -1,6 +1,6 @@
 package ru.aston.datasource;
 
-import ru.aston.exception.ValidationException;
+import ru.aston.exception.DataLoadException;
 import ru.aston.io.LoadResult;
 import ru.aston.model.DataSourceType;
 import ru.aston.model.User;
@@ -51,7 +51,7 @@ public class RandomUserDataSource implements UserDataSource {
     @Override
     public LoadResult load(int length) {
         if (length < MIN_LENGTH || length > MAX_LENGTH) {
-            throw new ValidationException(
+            throw new DataLoadException(
                 "Длина коллекции должна быть в диапазоне от " + MIN_LENGTH + " до " + MAX_LENGTH
             );
         }
@@ -60,7 +60,7 @@ public class RandomUserDataSource implements UserDataSource {
         for (int i = 0; i < length; i++) {
             String name = NAMES[random.nextInt(NAMES.length)];
             int age = 18 + random.nextInt(63);
-            String email = "user" + (i + 1) + "_" + random.nextInt(10_000) + "@" + DOMAINS[random.nextInt(DOMAINS.length)];
+            String email = "user_" + (i + 1) + "_" + random.nextInt(100_000) + "@" + DOMAINS[random.nextInt(DOMAINS.length)];
 
             User user = new User.Builder()
                 .age(age)

@@ -1,5 +1,6 @@
 package ru.aston.datasource;
 
+import ru.aston.exception.DataLoadException;
 import ru.aston.exception.ValidationException;
 import ru.aston.io.LoadResult;
 import ru.aston.model.DataSourceType;
@@ -45,7 +46,7 @@ public class ManualUserDataSource implements UserDataSource {
     @Override
     public LoadResult load(int length) {
         if (length < MIN_LENGTH || length > MAX_LENGTH) {
-            throw new ValidationException(
+            throw new DataLoadException(
                 "Длина коллекции должна быть в диапазоне от " + MIN_LENGTH + " до " + MAX_LENGTH
             );
         }
